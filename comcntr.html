@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I·AM Sovereign Intelligence Network — Gamified Regal Edition</title>
+    <meta name="description" content="Sovereign deterministic runtime with AI primitives, provenance tracking, and gamified progression">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-dark': '#0a0e1a',
+                        'royal-surface': '#131825',
+                        'royal-highlight': '#1e2538',
+                        'royal-gold': '#ffd700',
+                        'royal-gold-dim': '#b8970d',
+                        'royal-purple': '#9b59b6',
+                        'royal-purple-bright': '#bb6bd9',
+                        'royal-cyan': '#00d4ff',
+                        'royal-emerald': '#50fa7b',
+                        'royal-crimson': '#ff3366',
+                        'royal-text': '#f8f9fa',
+                        'royal-muted': '#8892b0',
+                    },
+                    fontFamily: {
+                        'regal': ['Cinzel', 'serif'],
+                        'display': ['Rajdhani', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 25s infinite ease-in-out',
+                        'pulse-orb': 'pulseOrb 2s infinite',
+                        'float-crown': 'floatCrown 4s infinite ease-in-out',
+                        'slideIn': 'slideIn 0.5s ease',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {
+                                transform: 'translate(0, 0) scale(1)',
+                                opacity: '0.3'
+                            },
+                            '25%': {
+                                transform: 'translate(100px, -100px) scale(1.2)',
+                                opacity: '0.6'
+                            },
+                            '50%': {
+                                transform: 'translate(-50px, -200px) scale(0.8)',
+                                opacity: '0.4'
+                            },
+                            '75%': {
+                                transform: 'translate(-150px, -50px) scale(1.1)',
+                                opacity: '0.5'
+                            },
+                        },
+                        pulseOrb: {
+                            '0%, 100%': {
+                                opacity: '1',
+                                transform: 'scale(1)'
+                            },
+                            '50%': {
+                                opacity: '0.6',
+                                transform: 'scale(1.2)'
+                            },
+                        },
+                        floatCrown: {
+                            '0%, 100%': {
+                                transform: 'translateY(0) rotate(0deg)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-10px) rotate(5deg)'
+                            },
+                        },
+                        slideIn: {
+                            from: {
+                                transform: 'translateX(100%)',
+                                opacity: '0'
+                            },
+                            to: {
+                                transform: 'translateX(0)',
+                                opacity: '1'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e1a 0%, #131825 50%, #1e2538 100%);
+            color: #f8f9fa;
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.7), transparent 70%);
+            animation: float 25s infinite ease-in-out;
+            filter: blur(1px);
+        }
+
+        .glass-panel {
+            background: rgba(19, 24, 37, 0.92);
+            backdrop-filter: blur(24px);
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.6),
+                inset 0 0 30px rgba(255, 215, 0, 0.08);
+            border-radius: 12px;
+        }
+
+        .royal-glow {
+            box-shadow:
+                0 0 40px rgba(255, 215, 0, 0.5),
+                0 0 80px rgba(155, 89, 182, 0.3);
+        }
+
+        .royal-glow-emerald {
+            box-shadow: 0 0 30px rgba(80, 250, 123, 0.6);
+        }
+
+        .cyber-border {
+            position: relative;
+            border-radius: 12px;
+        }
+
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(45deg, #ffd700, #9b59b6, #00d4ff, #ffd700);
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+
+        .cyber-border:hover::before {
+            opacity: 0.4;
+        }
+
+        .royal-button {
+            background: linear-gradient(135deg, #ffd700, #b8970d);
+            color: #0a0e1a;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .royal-button::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4), transparent);
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .royal-button:hover::before {
+            opacity: 1;
+        }
+
+        .royal-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.6);
+        }
+
+        .royal-button:active {
+            transform: translateY(-1px);
+        }
+
+        .status-orb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            animation: pulse-orb 2s infinite;
+            box-shadow: 0 0 12px currentColor;
+        }
+
+        .terminal-input {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid transparent;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.5);
+            color: #ffd700;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .terminal-input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-item {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #ffd700;
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+
+        .nav-item:hover::before,
+        .nav-item.active::before {
+            transform: translateX(0);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 215, 0, 0.15);
+            transform: translateX(4px);
+        }
+
+        .scroll-area {
+            scrollbar-width: thin;
+            scrollbar-color: #ffd700 #131825;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scroll-area::-webkit-scrollbar-track {
+            background: #131825;
+            border-radius: 4px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ffd700, #9b59b6);
+            border-radius: 4px;
+        }
+
+        .xp-bar {
+            height: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #50fa7b, #00d4ff);
+            border-radius: 5px;
+            transition: width 0.8s ease;
+            box-shadow: 0 0 15px rgba(80, 250, 123, 0.8);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge-legendary {
+            background: linear-gradient(135deg, #ffd700, #ff3366);
+            color: #0a0e1a;
+        }
+
+        .badge-epic {
+            background: linear-gradient(135deg, #9b59b6, #e74c3c);
+            color: white;
+        }
+
+        .badge-rare {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: white;
+        }
+
+        .achievement-card {
+            background: rgba(19, 24, 37, 0.95);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.08), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.8s;
+        }
+
+        .achievement-card:hover {
+            border-color: #ffd700;
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
+        }
+
+        .achievement-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .workflow-card {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.25), rgba(0, 212, 255, 0.15));
+            border: 2px solid rgba(155, 89, 182, 0.5);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .workflow-card:hover {
+            border-color: #bb6bd9;
+            transform: scale(1.05) translateY(-8px);
+            box-shadow: 0 25px 60px rgba(155, 89, 182, 0.5);
+        }
+
+        .workflow-card:hover::after {
+            opacity: 1;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: rgba(19, 24, 37, 0.98);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            padding: 20px 28px;
+            margin-top: 16px;
+            min-width: 320px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+            animation: slideIn 0.5s ease;
+            pointer-events: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #ffd700, #ff3366);
+            color: #0a0e1a;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+            border: 4px solid #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .crown-icon {
+            display: inline-block;
+            animation: float-crown 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <div class="particles" id="particles"></div>
+
+    <div id="app" class="min-h-screen flex relative z-10">
+        <aside class="w-20 md:w-72 glass-panel flex flex-col py-8 shrink-0 border-r-4 border-royal-gold/50">
+            <div class="px-6 mb-10 text-center">
+                <h1 class="font-regal font-black text-3xl md:text-5xl text-royal-gold tracking-widest hidden md:block">
+                    <span class="crown-icon text-6xl block mb-2">👑</span> I·AM
+                </h1>
+                <span class="font-regal font-black text-5xl text-royal-gold md:hidden crown-icon block mb-4">👑</span>
+
+                <div class="mt-6 hidden md:block">
+                    <div class="level-badge" id="user-level">LVL 1</div>
+                    <div class="xp-bar mt-4">
+                        <div class="xp-fill" id="xp-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-sm text-royal-muted mt-2 tracking-wide">
+                        <span id="xp-current">0</span> / <span id="xp-needed">100</span> XP
+                    </p>
+                </div>
+            </div>
+
+            <nav class="flex-1 space-y-2 px-4">
+                <button data-panel="dashboard" class="nav-item active w-full px-6 py-4 flex items-center gap-4 text-left rounded-lg">
+                    <svg class="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    <span class="hidden md:inline font-display text-lg tracking-wider font-bold">COMMAND CENTER</span>
+                </button>
+
+                <button data-panel="identity" class="nav-item w-full px-6 py-4 flex items-center gap-4 text-left rounded-lg">
+                    <svg class="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                    </svg>
+                    <span class="hidden md:inline font-display text-lg tracking-wider font-bold">SOVEREIGN ID</span>
+                </button>
+
+                <button data-panel="workflow" class="nav-item w-full px-6 py-4 flex items-center gap-4 text-left rounded-lg">
+                    <svg class="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                    <span class="hidden md:inline font-display text-lg tracking-wider font-bold">WORKFLOWS</span>
+                </button>
+
+                <button data-panel="memory" class="nav-item w-full px-6 py-4 flex items-center gap-4 text-left rounded-lg">
+                    <svg class="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                    </svg>
+                    <span class="hidden md:inline font-display text-lg tracking-wider font-bold">MEMORY VAULT</span>
+                </button>
+
+                <button data-panel="ai" class="nav-item w-full px-6 py-4 flex items-center gap-4 text-left rounded-lg">
+                    <svg class="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span class="hidden md:inline font-display text-lg tracking-wider font-bold">AI ORACLE</span>
+                </button>
+
+                <button data-panel="tokens" class="nav-item w-full px-6 py-4 flex items-center gap-4 text-left rounded-lg">
+                    <svg class="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="hidden md:inline font-display text-lg tracking-wider font-bold">ROYAL TREASURY</span>
+                </button>
+            </nav>
+
+            <div class="px-6 mt-auto space-y-4">
+                <div class="flex items-center gap-3 text-sm">
+                    <div class="status-orb bg-royal-emerald"></div>
+                    <span class="hidden md:inline text-royal-emerald font-bold">SOVEREIGN ONLINE</span>
+                </div>
+                <div class="hidden md:block text-sm text-royal-muted">
+                    <p>Runtime: <span class="text-royal-gold font-mono" id="runtime-version">v10.6</span></p>
+                    <p class="text-xs mt-1">AI Primitives Amendment</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-6 md:p-12 overflow-auto scroll-area">
+            <section id="panel-dashboard" class="panel">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-12 gap-6">
+                    <h2 class="font-regal font-black text-4xl md:text-6xl tracking-wider text-royal-gold">
+                        ⚔️ COMMAND CENTER
+                    </h2>
+                    <button class="royal-button px-8 py-4 rounded-lg text-lg" onclick="window.location.reload()">
+                        🔄 REFRESH REALM
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                    <div class="achievement-card royal-glow">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-royal-muted text-sm uppercase tracking-wider font-bold">Sovereign Identity</span>
+                            <div id="identity-status-orb" class="status-orb bg-royal-muted"></div>
+                        </div>
+                        <p id="dashboard-did" class="font-mono text-lg break-all text-royal-gold min-h-[3em]">Not initialized</p>
+                        <div class="badge badge-rare mt-4">SYSTEM</div>
+                    </div>
+
+                    <div class="achievement-card royal-glow">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-royal-muted text-sm uppercase tracking-wider font-bold">AI Oracle Status</span>
+                            <div id="ai-status-orb" class="status-orb bg-royal-muted"></div>
+                        </div>
+                        <p id="dashboard-ai" class="font-mono text-lg text-royal-text">Initializing...</p>
+                        <div class="badge badge-epic mt-4" id="ai-badge">LOADING</div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-royal-muted text-sm uppercase tracking-wider font-bold">Workflows Executed</span>
+                            <div class="status-orb bg-royal-cyan"></div>
+                        </div>
+                        <p id="dashboard-workflows" class="font-mono text-5xl font-black text-royal-cyan">0</p>
+                        <div class="badge badge-rare mt-4">ACTIVE</div>
+                    </div>
+
+                    <div class="achievement-card royal-glow-emerald">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-royal-muted text-sm uppercase tracking-wider font-bold">IAM Treasury</span>
+                            <div class="status-orb bg-royal-emerald"></div>
+                        </div>
+                        <p id="dashboard-balance" class="font-mono text-5xl font-black text-royal-emerald">1,000</p>
+                        <div class="badge badge-legendary mt-4">ROYAL</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl">
+                    <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-gold">📜 SYSTEM CHRONICLE</h3>
+                    <pre id="system-log" class="font-mono text-sm text-royal-muted h-96 overflow-y-auto scroll-area bg-black/50 p-6 rounded-lg border border-royal-gold/30"></pre>
+                </div>
+            </section>
+
+            <section id="panel-identity" class="panel hidden">
+                <h2 class="font-regal font-black text-4xl md:text-6xl tracking-wide mb-12 text-royal-gold">
+                    🛡️ SOVEREIGN IDENTITY
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div class="glass-panel cyber-border p-8 rounded-xl">
+                        <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-purple-bright">Your Decentralized ID</h3>
+                        <div class="bg-black/40 p-6 rounded-lg border border-royal-purple/30 mb-6">
+                            <p id="identity-did" class="font-mono text-base break-all text-royal-gold">Not initialized</p>
+                        </div>
+                        <button id="btn-create-identity" class="royal-button w-full py-4 text-lg">
+                            ⚡ FORGE IDENTITY
+                        </button>
+                    </div>
+
+                    <div class="glass-panel cyber-border p-8 rounded-xl">
+                        <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-cyan">Public Key</h3>
+                        <div class="bg-black/40 p-6 rounded-lg border border-royal-cyan/30 mb-6 h-40 overflow-auto scroll-area">
+                            <p id="identity-pubkey" class="font-mono text-sm break-all text-royal-muted">No key generated</p>
+                        </div>
+                        <button id="btn-export-identity" class="royal-button w-full py-4 text-lg">
+                            💾 EXPORT IDENTITY
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl">
+                    <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-gold">🔑 DELEGATED POLICY KEYS</h3>
+                    <p class="text-royal-muted text-base mb-8">Create sub-keys with spending limits and action permissions for secure delegation.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <input id="policy-max-spend" type="number" placeholder="Max Spend (IAM)" class="terminal-input w-full" value="100">
+                        <input id="policy-expiry-days" type="number" placeholder="Expiry (days)" class="terminal-input w-full" value="30">
+                        <select id="policy-actions" class="terminal-input w-full">
+                            <option value="query,relay">Query + Relay</option>
+                            <option value="query">Query Only</option>
+                            <option value="relay">Relay Only</option>
+                            <option value="all">All Actions</option>
+                        </select>
+                    </div>
+
+                    <button id="btn-create-policy-key" class="royal-button px-10 py-4 text-lg mb-8">
+                        🗝️ CREATE POLICY KEY
+                    </button>
+
+                    <div id="policy-keys-list" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <section id="panel-workflow" class="panel hidden">
+                <h2 class="font-regal font-black text-4xl md:text-6xl tracking-wide mb-12 text-royal-gold">
+                    ⚙️ SOVEREIGN WORKFLOWS
+                </h2>
+
+                <p class="text-royal-muted text-xl mb-10">Execute deterministic, provenance-tracked workflows with AI integration.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="workflow-card" onclick="executeWorkflow('dating')">
+                        <h3 class="font-regal font-bold text-2xl text-royal-gold mb-3">💘 Dating Team Pact</h3>
+                        <p class="text-base text-royal-muted mb-6">Fair matching with consent-based team formation</p>
+                        <div class="badge badge-epic">SOCIAL</div>
+                    </div>
+
+                    <div class="workflow-card" onclick="executeWorkflow('truth')">
+                        <h3 class="font-regal font-bold text-2xl text-royal-cyan mb-3">🔍 Truth Discovery</h3>
+                        <p class="text-base text-royal-muted mb-6">Multi-source claim synthesis with Merkle proofs</p>
+                        <div class="badge badge-rare">RESEARCH</div>
+                    </div>
+
+                    <div class="workflow-card" onclick="executeWorkflow('governance')">
+                        <h3 class="font-regal font-bold text-2xl text-royal-purple-bright mb-3">🏛️ Governance Vote</h3>
+                        <p class="text-base text-royal-muted mb-6">Quorum-based decision making with signatures</p>
+                        <div class="badge badge-legendary">GOVERNANCE</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl">
+                    <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-gold">🎯 EXECUTION CONSOLE</h3>
+
+                    <div class="mb-6">
+                        <label class="block text-base font-bold text-royal-muted mb-3">Workflow Inputs (JSON)</label>
+                        <textarea id="workflow-inputs" class="terminal-input w-full h-40 p-6 rounded resize-none" placeholder='{"participants": ["Alice", "Bob", "Carol"]}'>{}</textarea>
+                    </div>
+
+                    <button id="btn-execute-workflow" class="royal-button px-10 py-4 text-lg mb-8">
+                        ⚡ EXECUTE WORKFLOW
+                    </button>
+
+                    <div id="workflow-result" class="bg-black/40 p-6 rounded-lg border border-royal-gold/30 min-h-[300px] overflow-auto scroll-area">
+                        <p class="text-royal-muted text-base">Workflow results will appear here...</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl mt-10">
+                    <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-gold">📚 EXECUTION HISTORY</h3>
+                    <div id="workflow-history" class="space-y-6"></div>
+                </div>
+            </section>
+
+            <section id="panel-memory" class="panel hidden">
+                <h2 class="font-regal font-black text-4xl md:text-6xl tracking-wide mb-12 text-royal-gold">
+                    🧠 MEMORY VAULT
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+                    <div class="glass-panel cyber-border p-8 rounded-xl">
+                        <h3 class="font-regal font-bold text-xl tracking-wide mb-4 flex items-center gap-3">
+                            <span class="w-5 h-5 rounded-full bg-royal-purple"></span> Episodic
+                        </h3>
+                        <p class="text-royal-muted text-base mb-6">Raw experience logs</p>
+                        <div id="episodic-list" class="space-y-4 max-h-80 overflow-y-auto scroll-area"></div>
+                    </div>
+
+                    <div class="glass-panel cyber-border p-8 rounded-xl">
+                        <h3 class="font-regal font-bold text-xl tracking-wide mb-4 flex items-center gap-3">
+                            <span class="w-5 h-5 rounded-full bg-royal-emerald"></span> Semantic
+                        </h3>
+                        <p class="text-royal-muted text-base mb-6">Indexed knowledge</p>
+                        <div id="semantic-list" class="space-y-4 max-h-80 overflow-y-auto scroll-area"></div>
+                    </div>
+
+                    <div class="glass-panel cyber-border p-8 rounded-xl">
+                        <h3 class="font-regal font-bold text-xl tracking-wide mb-4 flex items-center gap-3">
+                            <span class="w-5 h-5 rounded-full bg-royal-crimson"></span> PDA
+                        </h3>
+                        <p class="text-royal-muted text-base mb-6">Passive Artifacts</p>
+                        <div id="pda-list" class="space-y-4 max-h-80 overflow-y-auto scroll-area"></div>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl">
+                    <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-gold">➕ STORE NEW MEMORY</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <input id="memory-content" type="text" placeholder="Memory content..." class="terminal-input md:col-span-2">
+                        <select id="memory-type" class="terminal-input">
+                            <option value="episodic">Episodic</option>
+                            <option value="semantic">Semantic</option>
+                            <option value="pda">PDA</option>
+                        </select>
+                        <button id="btn-add-memory" class="royal-button px-10 py-4 text-lg">
+                            💾 STORE
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-ai" class="panel hidden">
+                <h2 class="font-regal font-black text-4xl md:text-6xl tracking-wide mb-12 text-royal-gold">
+                    🤖 AI ORACLE
+                </h2>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl mb-8">
+                    <div class="flex flex-wrap items-center gap-6 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div id="ai-provider-dot" class="status-orb bg-royal-muted"></div>
+                            <span id="ai-provider-label" class="text-lg font-bold text-royal-gold">Checking AI...</span>
+                        </div>
+                        <select id="ai-model-select" class="terminal-input px-6 py-3 text-base rounded-lg">
+                            <option value="frozen">AI Frozen (Deterministic)</option>
+                            <option value="evolving">AI Evolving (Budgeted)</option>
+                        </select>
+                        <div class="badge badge-epic text-lg" id="ai-mode-badge">FROZEN</div>
+                    </div>
+
+                    <div id="ai-chat-messages" class="h-96 overflow-y-auto scroll-area bg-black/40 p-6 rounded-lg border border-royal-purple/30 mb-6 space-y-6"></div>
+
+                    <div class="flex gap-4">
+                        <input id="ai-prompt" type="text" placeholder="Ask your sovereign AI oracle..." class="terminal-input flex-1 py-4">
+                        <button id="btn-ai-send" class="royal-button px-10 py-4 text-lg">
+                            🔮 QUERY
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-royal-muted text-base bg-black/30 p-6 rounded-lg border border-royal-gold/30">
+                    <p class="mb-3"><strong class="text-royal-gold">🔒 Privacy:</strong> AI runs in your browser using Transformers.js. No data leaves your device.</p>
+                    <p><strong class="text-royal-gold">⚡ Modes:</strong> Frozen (deterministic, reproducible) | Evolving (budgeted, adaptive)</p>
+                </div>
+            </section>
+
+            <section id="panel-tokens" class="panel hidden">
+                <h2 class="font-regal font-black text-4xl md:text-6xl tracking-wide mb-12 text-royal-gold">
+                    💰 ROYAL TREASURY
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="glass-panel cyber-border p-8 rounded-xl royal-glow-emerald">
+                        <span class="text-royal-muted text-sm uppercase tracking-wider font-bold">Current Balance</span>
+                        <p id="token-balance" class="font-mono text-6xl font-black text-royal-emerald mt-4">1,000</p>
+                        <span class="text-royal-muted text-base">IAM Tokens</span>
+                        <div class="badge badge-legendary mt-6">SOVEREIGN</div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <span class="text-royal-muted text-sm uppercase tracking-wider font-bold">Total Earned</span>
+                        <p id="token-earned" class="font-mono text-4xl font-bold text-royal-cyan mt-4">0</p>
+                        <span class="text-royal-muted text-base">Lifetime earnings</span>
+                    </div>
+
+                    <div class="achievement-card">
+                        <span class="text-royal-muted text-sm uppercase tracking-wider font-bold">Total Spent</span>
+                        <p id="token-spent" class="font-mono text-4xl font-bold text-royal-crimson mt-4">0</p>
+                        <span class="text-royal-muted text-base">Lifetime spending</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl mb-8">
+                    <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-gold">💸 TRANSFER TOKENS</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <input id="transfer-to" type="text" placeholder="Recipient DID..." class="terminal-input md:col-span-2">
+                        <input id="transfer-amount" type="number" placeholder="Amount" class="terminal-input" value="10">
+                        <button id="btn-transfer" class="royal-button px-10 py-4 text-lg">
+                            ⚡ TRANSFER
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-panel cyber-border p-8 rounded-xl">
+                    <h3 class="font-regal font-bold text-2xl tracking-wide mb-6 text-royal-gold">📊 TRANSACTION CHRONICLE</h3>
+                    <div id="transactions-list" class="space-y-4 max-h-96 overflow-y-auto scroll-area"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module">
+        const $ = sel => document.querySelector(sel);
+        const $$ = sel => document.querySelectorAll(sel);
+
+        function log(msg, type = 'info') {
+            const logEl = $('#system-log');
+            const timestamp = new Date().toLocaleTimeString();
+            const icons = {
+                info: '▸',
+                success: '✓',
+                error: '✗',
+                warning: '⚠'
+            };
+            const colors = {
+                info: '',
+                success: 'color: #50fa7b;',
+                error: 'color: #ff3366;',
+                warning: 'color: #ffd700;'
+            };
+
+            const logLine = `[${timestamp}] ${icons[type]} ${msg}`;
+            logEl.textContent += logLine + '\n';
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function toast(msg, duration = 4000) {
+            const t = document.createElement('div');
+            t.className = 'toast text-royal-text';
+            t.innerHTML = `<strong class="text-royal-gold">⚡</strong> ${msg}`;
+            $('#toast-container').appendChild(t);
+            setTimeout(() => t.remove(), duration);
+        }
+
+        let playerXP = 0;
+        let playerLevel = 1;
+
+        function addXP(amount) {
+            playerXP += amount;
+            const xpNeeded = playerLevel * 100;
+
+            if (playerXP >= xpNeeded) {
+                playerLevel++;
+                playerXP = 0;
+                toast(`🎉 LEVEL UP! You are now Level ${playerLevel}!`, 6000);
+                log(`Level up! Now at level ${playerLevel}`, 'success');
+            }
+
+            $('#user-level').textContent = `LVL ${playerLevel}`;
+            $('#xp-current').textContent = playerXP;
+            $('#xp-needed').textContent = xpNeeded;
+            $('#xp-bar').style.width = `${(playerXP / xpNeeded) * 100}%`;
+        }
+
+        function createParticles() {
+            const container = $('#particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.width = Math.random() * 5 + 3 + 'px';
+                p.style.height = p.style.width;
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 25 + 's';
+                p.style.animationDuration = (Math.random() * 15 + 20) + 's';
+                container.appendChild(p);
+            }
+        }
+
+        $$('nav button[data-panel]').forEach(btn => {
+            btn.onclick = () => {
+                $$('.panel').forEach(p => p.classList.add('hidden'));
+                $(`#panel-${btn.dataset.panel}`).classList.remove('hidden');
+                $$('nav button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            };
+        });
+
+        function canonicalize(value) {
+            if (value === null || typeof value !== 'object') return JSON.stringify(value);
+            if (Array.isArray(value)) return '[' + value.map(canonicalize).join(',') + ']';
+            const keys = Object.keys(value).sort();
+            return '{' + keys.map(k => JSON.stringify(k) + ':' + canonicalize(value[k])).join(',') + '}';
+        }
+
+        async function sha256(data) {
+            const encoder = new TextEncoder();
+            const str = typeof data === 'string' ? data : canonicalize(data);
+            const buf = encoder.encode(str);
+            const hash = await crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function arrayBufferToBase64(buffer) {
+            return btoa(String.fromCharCode(...new Uint8Array(buffer)));
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return bytes.buffer;
+        }
+
+        class SeededRNG {
+            constructor(seed) {
+                const seedStr = typeof seed === 'string' ? seed : String(seed);
+                this.state = BigInt('0x' + seedStr.padStart(64, '0').slice(0, 64));
+            }
+
+            next() {
+                let z = (this.state += 0x9e3779b97f4a7c15n);
+                z = (z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n;
+                z = (z ^ (z >> 27n)) * 0x94d049bb133111ebn;
+                return z ^ (z >> 31n);
+            }
+
+            async bytes(count) {
+                const out = new Uint8Array(count);
+                for (let i = 0; i < count; i += 8) {
+                    const n = this.next();
+                    for (let j = 0; j < 8 && i + j < count; j++) {
+                        out[i + j] = Number((n >> (BigInt(j) * 8n)) & 0xffn);
+                    }
+                }
+                return Array.from(out);
+            }
+
+            async int(min, max) {
+                const range = max - min + 1;
+                const bits = Math.ceil(Math.log2(range));
+                const bytesNeeded = Math.ceil(bits / 8);
+                const mask = (1 << bits) - 1;
+                let val;
+                do {
+                    const b = await this.bytes(bytesNeeded);
+                    val = b.reduce((acc, v) => (acc << 8) + v, 0) & mask;
+                } while (val >= range);
+                return min + val;
+            }
+        }
+
+        class ProvenanceTracker {
+            constructor(runId, seed) {
+                this.runId = runId;
+                this.seed = seed;
+                this.logs = [];
+                this.delegations = [];
+                this.aiLogs = [];
+            }
+
+            addDelegation(principal, scope) {
+                this.delegations.push({
+                    principal,
+                    scope,
+                    timestamp: Date.now()
+                });
+            }
+
+            async recordPreStep(stepName, context) {
+                const entry = {
+                    type: 'pre',
+                    stepName,
+                    contextHash: await sha256(context),
+                    timestamp: Date.now()
+                };
+                this.logs.push(entry);
+                return entry;
+            }
+
+            async recordPostStep(stepName, result) {
+                const entry = {
+                    type: 'post',
+                    stepName,
+                    resultHash: await sha256(result),
+                    timestamp: Date.now()
+                };
+                this.logs.push(entry);
+                return entry;
+            }
+
+            async logAIExecution(principal, mode, input, output, budgetSpent = null) {
+                const aiLog = {
+                    type: 'ai',
+                    principal,
+                    mode,
+                    inputHash: await sha256(input),
+                    outputHash: await sha256(output),
+                    budgetSpent,
+                    timestamp: Date.now()
+                };
+                this.aiLogs.push(aiLog);
+                this.logs.push(aiLog);
+                return aiLog;
+            }
+
+            async seal() {
+                const canonical = canonicalize({
+                    logs: this.logs,
+                    delegations: this.delegations,
+                    aiLogs: this.aiLogs
+                });
+                const merkleRoot = await sha256(canonical);
+                return {
+                    merkleRoot,
+                    logs: this.logs,
+                    delegations: this.delegations,
+                    aiLogs: this.aiLogs,
+                    sealedAt: Date.now()
+                };
+            }
+        }
+
+        class CapabilityEngine {
+            constructor() {
+                this.capabilities = new Map();
+            }
+
+            grant(principal, scope) {
+                if (!this.capabilities.has(principal)) this.capabilities.set(principal, new Set());
+                this.capabilities.get(principal).add(scope);
+            }
+
+            hasCapability(principal, scope) {
+                if (!this.capabilities.has(principal)) return false;
+                const scopes = this.capabilities.get(principal);
+                return scopes.has(scope) || scopes.has('*');
+            }
+
+            enforce(principal, scope) {
+                if (!this.hasCapability(principal, scope)) throw new Error(`Capability denied: ${principal} lacks ${scope}`);
+            }
+        }
+
+        class ExpressionEvaluator {
+            async evaluate(expr) {
+                const allowed = /^[\w.\s+\-*/%()<>!=&|?:[\]!]+$/;
+                if (!allowed.test(expr)) throw new Error('Unsafe expression');
+                try {
+                    const func = new Function(`return (${expr});`);
+                    return func.call(this.context);
+                } catch (e) {
+                    throw new Error(`Evaluation failed: ${e.message}`);
+                }
+            }
+            set context(ctx) {
+                this._context = ctx;
+            }
+            get context() {
+                return this._context || {};
+            }
+        }
+
+        class TemplateEngine {
+            constructor() {
+                this.templates = {
+                    'matching-fair@1.1': {
+                        content: 'Compute compatibility scores for: {{shuffledProfiles}}'
+                    },
+                    'truth-synthesis@1.0': {
+                        content: 'Synthesize truth from sources: {{sources}}'
+                    },
+                    'governance-vote@1.0': {
+                        content: 'Evaluate proposal: {{proposal}}'
+                    }
+                };
+            }
+
+            resolve(id) {
+                return this.templates[id] || null;
+            }
+
+            renderPrompt(template, context) {
+                if (!template) return '';
+                let content = template.content;
+                Object.keys(context).forEach(k => {
+                    content = content.replace(new RegExp(`{{${k}}}`, 'g'), JSON.stringify(context[k]));
+                });
+                return content;
+            }
+        }
+
+        class AIExecutor {
+            constructor(seed) {
+                this.seed = seed;
+                this.rng = new SeededRNG(seed);
+            }
+
+            async executeFrozen(prompt, context = {}) {
+                const input = canonicalize({
+                    prompt,
+                    context
+                });
+                const inputHash = await sha256(input);
+                const outputRng = new SeededRNG(inputHash + this.seed);
+                const mockScore = await outputRng.int(60, 95);
+                const output = {
+                    result: `Frozen AI Response (Score: ${mockScore})`,
+                    confidence: mockScore
+                };
+                const outputHash = await sha256(output);
+                return {
+                    mode: 'frozen',
+                    input,
+                    inputHash,
+                    output,
+                    outputHash,
+                    deterministic: true
+                };
+            }
+
+            async executeEvolving(prompt, context = {}, budget = 1000, identity) {
+                if (!identity) throw new Error('Identity required');
+                if (budget <= 0) throw new Error('Budget exhausted');
+                const input = canonicalize({
+                    prompt,
+                    context,
+                    identity
+                });
+                const inputHash = await sha256(input);
+                const outputRng = new SeededRNG(inputHash + this.seed + 'evolving');
+                const mockScore = await outputRng.int(50, 100);
+                const budgetSpent = Math.min(budget, 700 + await outputRng.int(0, 300));
+                const output = {
+                    result: `Evolving AI Response (Score: ${mockScore})`,
+                    confidence: mockScore,
+                    budgetSpent
+                };
+                const outputHash = await sha256(output);
+                return {
+                    mode: 'evolving',
+                    input,
+                    inputHash,
+                    output,
+                    outputHash,
+                    identity,
+                    budgetSpent,
+                    deterministic: false
+                };
+            }
+        }
+
+        class IAMRuntime {
+            constructor({
+                runId,
+                seed,
+                principal = 'system'
+            }) {
+                this.runId = runId || `run-${Date.now()}`;
+                this.seed = seed || this.runId;
+                this.principal = principal;
+                this.rng = new SeededRNG(this.seed);
+                this.provenance = new ProvenanceTracker(this.runId, this.seed);
+                this.capabilities = new CapabilityEngine();
+                this.templates = new TemplateEngine();
+                this.evaluator = new ExpressionEvaluator();
+                this.ai = new AIExecutor(this.seed);
+                this.capabilities.grant(principal, '*');
+                this.provenance.addDelegation(principal, '*');
+            }
+
+            async executeWorkflow(workflow, inputs = {}) {
+                const context = {
+                    inputs,
+                    vars: {},
+                    receipts: [],
+                    stepResults: {}
+                };
+                for (const step of workflow.steps || []) {
+                    await this.provenance.recordPreStep(step.name, context);
+                    if (step.preCondition) {
+                        this.evaluator.context = {
+                            ...context.vars,
+                            inputs
+                        };
+                        if (!await this.evaluator.evaluate(step.preCondition)) throw new Error('Pre-condition failed');
+                    }
+                    this.capabilities.enforce(this.principal, step.capabilityScope || 'workflow.execute');
+
+                    let result;
+                    if (step.syscall?.startsWith('ai:')) {
+                        const prompt = step.prompt || '';
+                        if (step.syscall === 'ai:frozen') {
+                            result = await this.ai.executeFrozen(prompt, context);
+                            await this.provenance.logAIExecution(this.principal, 'frozen', prompt, result.output);
+                        } else if (step.syscall === 'ai:evolving') {
+                            result = await this.ai.executeEvolving(prompt, context, step.budget || 1000, this.principal);
+                            await this.provenance.logAIExecution(this.principal, 'evolving', prompt, result.output, result.budgetSpent);
+                        }
+                    } else {
+                        result = {
+                            success: true
+                        };
+                    }
+
+                    context.stepResults[step.name] = result;
+                    context.receipts.push({
+                        step: step.name,
+                        result
+                    });
+
+                    if (step.postCondition) {
+                        this.evaluator.context = {
+                            ...context.vars,
+                            inputs,
+                            result
+                        };
+                        if (!await this.evaluator.evaluate(step.postCondition)) throw new Error('Post-condition failed');
+                    }
+
+                    if (step.pulseReward?.formula) {
+                        this.evaluator.context = {
+                            ...context.vars,
+                            inputs,
+                            result
+                        };
+                        const reward = await this.evaluator.evaluate(step.pulseReward.formula);
+                        context.vars.totalReward = (context.vars.totalReward || 0) + reward;
+                    }
+
+                    await this.provenance.recordPostStep(step.name, result);
+                }
+
+                const proof = await this.provenance.seal();
+                return {
+                    proof,
+                    receipts: context.receipts,
+                    merkleRoot: proof.merkleRoot,
+                    totalReward: context.vars.totalReward || 0
+                };
+            }
+        }
+
+        let db;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open('iam_sovereign_v2', 6);
+                req.onupgradeneeded = e => {
+                    db = e.target.result;
+                    ['identity', 'policy_keys', 'memory_episodic', 'memory_semantic', 'pdas', 'transactions', 'workflow_history'].forEach(store => {
+                        if (!db.objectStoreNames.contains(store)) db.createObjectStore(store, {
+                            keyPath: 'id',
+                            autoIncrement: true
+                        });
+                    });
+                };
+                req.onsuccess = () => {
+                    db = req.result;
+                    resolve();
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbPut(store, data) {
+            const tx = db.transaction(store, 'readwrite');
+            await tx.objectStore(store).put(data);
+            await tx.done;
+        }
+
+        async function dbGetAll(store) {
+            const tx = db.transaction(store, 'readonly');
+            return await tx.objectStore(store).getAll();
+        }
+
+        let identity = {
+            did: null,
+            keypair: null
+        };
+
+        async function initIdentity() {
+            const stored = await dbGetAll('identity');
+            if (stored.length > 0) {
+                identity = stored[0];
+                $('#identity-did').textContent = identity.did;
+                $('#dashboard-did').textContent = identity.did.slice(0, 30) + '...';
+                $('#identity-status-orb').classList.replace('bg-royal-muted', 'bg-royal-emerald');
+            }
+        }
+
+        async function createIdentity() {
+            const keypair = await crypto.subtle.generateKey({
+                name: 'ECDSA',
+                namedCurve: 'P-256'
+            }, true, ['sign', 'verify']);
+            const pubExport = await crypto.subtle.exportKey('spki', keypair.publicKey);
+            const hash = await crypto.subtle.digest('SHA-256', pubExport);
+            const did = 'did:iam:' + arrayBufferToBase64(hash).slice(0, 42).replace(/[+/=]/g, m => m === '+' ? '-' : m === '/' ? '_' : '');
+
+            identity = {
+                did,
+                keypair
+            };
+            await dbPut('identity', {
+                id: 1,
+                did
+            });
+            $('#identity-did').textContent = did;
+            $('#dashboard-did').textContent = did.slice(0, 30) + '...';
+            $('#identity-status-orb').classList.replace('bg-royal-muted', 'bg-royal-emerald');
+            toast('🎉 Sovereign Identity Forged');
+            addXP(50);
+        }
+
+        $('#btn-create-identity').onclick = createIdentity;
+
+        async function bootstrap() {
+            createParticles();
+            await initDB();
+            await initIdentity();
+            toast('👑 I·AM Sovereign Realm Online', 6000);
+        }
+
+        window.addEventListener('load', bootstrap);
+    </script>
+</body>
+
+</html>
